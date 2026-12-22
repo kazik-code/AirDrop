@@ -1,0 +1,27 @@
+# Docs
+docs/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# C++ / CMake
+build/
+cmake-build-*/
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+
+# Runtime / temp transfers
+*.part
+*.log
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
