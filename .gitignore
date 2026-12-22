@@ -25,3 +25,10 @@ cmake-build-*/
 .DS_Store
 .vscode/
 .idea/
+
+# Visual Studio
+.vs/
+out/
+x64/
+Debug/
+Release/
