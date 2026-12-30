@@ -1,5 +1,7 @@
 # Biblioteka do async/await: pętla zdarzeń, asyncio.run()
 import asyncio
+# Biblioteka do JSON: zamienia tekst na słownik i odwrotnie
+import json
 # serve uruchamia serwer, ServerConnection to typ połączenia z klientem
 from websockets.asyncio.server import ServerConnection, serve
 # Błąd zgłaszany, gdy połączenie jest już zamknięte
@@ -27,6 +29,19 @@ async def handler(websocket: ServerConnection) -> None:
         async for message in websocket:
             # Wypisuje wiadomość w terminalu serwera
             print(f"Otrzymalem: {message}")
+            # Sprawdza, czy wiadomość to poprawny JSON
+            try:
+                # Rozpakowuje: tekst → słownik
+                data = json.loads(message)
+                # Wypisuje rozpakowaną wiadomość
+                print(data)
+            # Wiadomość nie jest JSON-em
+            except json.JSONDecodeError:
+                # Informuje o tym w terminalu serwera
+                print("Niepoprawny JSON")
+                # Pomija wysyłanie i czeka na następną wiadomość
+                continue
+
             # Idzie po kopii zbioru, bo oryginał może się zmienić w trakcie
             for client in list(clients):
                 # Pomija nadawcę: websocket to ten, kto napisał
